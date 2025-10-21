@@ -7,7 +7,10 @@ const authRoutes = require("./routes/auth");
 const app = express();
 app.use(cors());
 app.use(bodyParser.json());
-mongoose.connect("mongodb://127.0.0.1:27017/membership", {
+app.use("/uploads", express.static("uploads"));
+const layoutsRoutes = require("./routes/layouts");
+app.use("/layouts", layoutsRoutes);
+mongoose.connect("mongodb+srv://members_db_user:q8zoNenbMSUdOFMQ@cluster0.2h5relt.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0", {
   useNewUrlParser: true,
   useUnifiedTopology: true,
 })
@@ -37,7 +40,8 @@ while (exists) {
 }
 
     // ✅ generate password (can be random or default)
-    const password = `12345`;
+    const randomNum = Math.floor(10000 + Math.random() * 90000);
+    const password = `${randomNum}`;
     const parentMember = referenceNo ? await Member.findOne({ Id: referenceNo }) : null;
     const newMember = new Member({
   Id,

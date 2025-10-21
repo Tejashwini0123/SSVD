@@ -1,0 +1,59 @@
+.projects-container {
+  display: flex;
+  minheight: 100vh;
+}
+
+.projects-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+.projects-title {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.projects-content {
+  display: flex;
+  gap: 30px; /* space between image & legend */
+  align-items: flex-start;
+}
+
+.layout-img {
+  width: 80%;
+  max-width: 800px;
+  border-radius: 12px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.legend-box {
+  min-width: 200px;
+  background: #fff;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.15);
+  margin-left: 20px;   /* keeps space from image */
+  margin-top: 100px;    /* 👈 adjust this value to move it down */
+
+
+}
+
+.legend-section {
+  margin-bottom: 10px;
+}
+
+.legend-label {
+  font-weight: bold;
+  margin-right: 5px;
+}
+
+.legend-label.red {
+  color: red;
+}
+
+.legend-label.pink {
+  color: hotpink;
+}

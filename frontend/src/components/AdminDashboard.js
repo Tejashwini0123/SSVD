@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
-
+import LayoutUpload from "./AdminProjects";
 function AdminDashboard() {
   const navigate = useNavigate();
 
@@ -110,6 +110,15 @@ function AdminDashboard() {
         />
       </div>
 
+
+
+
+<div style={{ padding: "20px", fontSize: "14px" }}>
+      {/* existing dashboard content ... */}
+
+      {/* Layout Upload Section */}
+      <LayoutUpload />
+    </div>
       <div style={{ display: "flex", justifyContent: "center" }}>
   <table
     border="1"
@@ -124,6 +133,7 @@ function AdminDashboard() {
           <tr>
             <th>S.No</th>
             <th>Member Id</th>
+            <th>Password</th>
             <th>Name</th>
             <th>Cader</th>
             <th>Mobile</th>
@@ -139,6 +149,13 @@ function AdminDashboard() {
             <tr key={m._id}>
               <td>{index + 1}</td>
               <td>{m.Id}</td>
+              <td>
+                {editingMember === m._id ? (
+                  <input type="text" name="password" value={formData.password || ""} onChange={handleInputChange} style={{width:"100px"}} />
+                ) : (
+                  m.password
+                )}
+              </td>
               <td>
                 {editingMember === m._id ? (
                   <input type="text" name="name" value={formData.name || ""} onChange={handleInputChange} style={{width:"100px"}} />

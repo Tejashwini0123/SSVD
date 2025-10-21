@@ -1,18 +1,18 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
-import Sidebar from "./Sidebar"; 
+import Sidebar from "./Sidebar";
 import "../styles/formStyles.css";
 
 const hierarchy = [
-  "Director",
-  "Depty director",
-  "Chief general manager",
-  "General manager",
-  "Deputy general manager",
-  "Assisstant general manager",
-  "Marketing manager",
-  "Business associate",
-  "Sales executive"
+  "Marketing Director",
+  "Deputy Director",
+  "Chief General Manager",
+  "General Manager",
+  "Deputy General Manager",
+  "Assisstant General Manager",
+  "Marketing Manager",
+  "Business Associate",
+  "Business Executive"
 ];
 
 function Register() {
@@ -38,24 +38,36 @@ function Register() {
   const [result, setResult] = useState(null);
   const [availableCaders, setAvailableCaders] = useState([]);
   const [user, setUser] = useState(null);
+  const [referenceName, setReferenceName] = useState(""); // ✅ New state for reference name
+  const [referenceError, setReferenceError] = useState(""); // ✅ For invalid reference
 
   useEffect(() => {
     const fetchCaders = async () => {
       if (formData.joiningType === "direct") {
         setAvailableCaders(hierarchy);
+        setReferenceName("");
+        setReferenceError("");
       } else if (formData.joiningType === "reference" && formData.referenceNo) {
         try {
           const res = await axios.get(`http://localhost:5000/member/${formData.referenceNo}`);
           const refCader = res.data.cader;
+          const refName = res.data.name; // ✅ get the reference name
+          setReferenceName(refName || "");
+          setReferenceError(""); // ✅ clear previous errors
+
           const refIndex = hierarchy.indexOf(refCader);
           if (refIndex !== -1) setAvailableCaders(hierarchy.slice(refIndex + 1));
           else setAvailableCaders(hierarchy);
         } catch (err) {
           console.log(err);
           setAvailableCaders(hierarchy);
+          setReferenceName("");
+          setReferenceError("❌ Invalid Reference ID");
         }
       } else {
         setAvailableCaders([]);
+        setReferenceName("");
+        setReferenceError("");
       }
     };
     fetchCaders();
@@ -117,6 +129,16 @@ function Register() {
                   required
                   style={styles.input}
                 />
+                {referenceName && (
+                  <p style={{ color: "green", fontWeight: "bold", marginTop: "5px" }}>
+                    Reference Name: {referenceName}
+                  </p>
+                )}
+                {referenceError && (
+                  <p style={{ color: "red", fontWeight: "bold", marginTop: "5px" }}>
+                    {referenceError}
+                  </p>
+                )}
               </div>
             )}
 

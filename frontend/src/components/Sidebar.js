@@ -44,6 +44,9 @@ const Sidebar = ({ user, setUser }) => {
           <button onClick={() => navigate("/projects")} style={styles.sideButton}>
             Projects
           </button>
+          <button onClick={() => navigate("/")} style={styles.sideButton}>
+            Home
+          </button>
 
           {/* Page-specific buttons */}
           {location.pathname === "/" && (
@@ -59,9 +62,6 @@ const Sidebar = ({ user, setUser }) => {
 
           {location.pathname === "/login" && (
             <>
-              <button onClick={() => navigate("/")} style={styles.sideButton}>
-                Home
-              </button>
               {user && (
                 <button onClick={handleLogout} style={styles.sideButton}>
                   Logout
@@ -70,17 +70,8 @@ const Sidebar = ({ user, setUser }) => {
             </>
           )}
 
-          {location.pathname === "/register" && (
-            <button onClick={() => navigate("/")} style={styles.sideButton}>
-              Home
-            </button>
-          )}
-
           {location.pathname === "/dashboard" && (
             <>
-              <button onClick={() => navigate("/")} style={styles.sideButton}>
-                Home
-              </button>
               <button
                 onClick={() => navigate("/change-password")}
                 style={styles.sideButton}
